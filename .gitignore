@@ -1,0 +1,17 @@
+# Rebuilt from source: see RUN.md and fable/RUN.md
+node_modules/
+__pycache__/
+/cache/
+/build*/
+/bin/
+/fable/build*/
+/fable/bin/
+
+# Intermediate render sections (about 14 GB); the finished films are joined from these
+/out/parts/
+/fable/out/parts_*/
+
+# Scratch test images of film one; its motion-test clips are kept
+/studies/**
+!/studies/**/
+!/studies/**/*.mp4

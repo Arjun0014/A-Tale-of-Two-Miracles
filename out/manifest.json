@@ -1,0 +1,417 @@
+{
+ "title": "A Tale of Two Miracles",
+ "film": {
+  "codec_name": "h264",
+  "profile": "High",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_range": "tv",
+  "avg_frame_rate": "24/1",
+  "sample_aspect_ratio": "1:1",
+  "frames": 2304,
+  "duration_s": 96.0,
+  "streams": 1,
+  "bit_rate": 21078034
+ },
+ "seed": 20481225,
+ "renderer": "original C++20 software renderer in src/ (CPU, OpenMP; no GPU, no image input)",
+ "versions": {
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "python": "Python 3.12.3"
+ },
+ "rebuild": [
+  "make -j4",
+  "bin/miracles bake all",
+  "JOBS=4 THREADS=2 tools/render_film.sh",
+  "CRF=14 tools/encode_master.sh",
+  "tools/deliver.sh",
+  "python3 tools/manifest.py"
+ ],
+ "delivered": [
+  {
+   "path": "out/miracles.mp4",
+   "bytes": 252936419,
+   "sha256": "5eec840e883d087cd481444f59a507781f603908df30e0d968e43d08c24b7cc9"
+  },
+  {
+   "path": "out/last.png",
+   "bytes": 1770623,
+   "sha256": "633a51b2eca07ad445b5568766eb63630289d7c24fc1942c8c0106e6c4f4488c"
+  },
+  {
+   "path": "out/paper.png",
+   "bytes": 1701106,
+   "sha256": "aedfe155c769398c966256fe1d76eb80e4089be35d826679f3d667b959c9cba2"
+  },
+  {
+   "path": "out/coin.json",
+   "bytes": 57622,
+   "sha256": "ffc0b6eb2b303c918245e630f7545c3ae7a13444470db8680a06d10cdcbfa5a9"
+  },
+  {
+   "path": "out/contact.png",
+   "bytes": 2738650,
+   "sha256": "bde7ebd37cadfdc3a2bacf12e813b607750fea79ed882588fbb1941aadcf7c40"
+  },
+  {
+   "path": "out/source-revision.txt",
+   "bytes": 5695,
+   "sha256": "ed3f242ba616005aac9de8c665b27cb987b8b1fa4c0d33f057ab185b3a9af0b7"
+  },
+  {
+   "path": "out/review/ash-to-snow-f1392-step4.png",
+   "bytes": 4227141,
+   "sha256": "164e3f326d1ede52f234483cddb8bb9f883b1818554f61d0933b79b374e59f7f"
+  },
+  {
+   "path": "out/review/breathing-f1896-step5.png",
+   "bytes": 4318884,
+   "sha256": "ab94455cd0569df50967344c2a53be29bce9c2eabc2671bf811b039b6c28126d"
+  },
+  {
+   "path": "out/review/bud-opens-f1664-step4.png",
+   "bytes": 5005938,
+   "sha256": "91d1b06e84ea02982b7fc78ffb65930ff26b222d5d16bd3d339e4e61f601c5f2"
+  },
+  {
+   "path": "out/review/coin-birth-f2076-step6.png",
+   "bytes": 2761682,
+   "sha256": "3666553f655df684c377826d1be5de43d3e32f4c35bcced5f1f9d09c20000359"
+  },
+  {
+   "path": "out/review/coin-last24-f2280-step1.png",
+   "bytes": 798127,
+   "sha256": "7464ea18189e8d98e3869c2bee79b4f13c3b63541384215b550ea0e6d3066c9e"
+  },
+  {
+   "path": "out/review/coin-toss-f2208-step4.png",
+   "bytes": 1156787,
+   "sha256": "dfe797a5916c205427c5147a2541de8304adbd5762d9ed4f2b9b39ecbc9e0cbb"
+  },
+  {
+   "path": "out/review/cross-section-f1168-step4.png",
+   "bytes": 6111580,
+   "sha256": "9347d0ec6c2b81c9d4964610f3226b4c59392555caa50f6852df7d4e2b6ed4f7"
+  },
+  {
+   "path": "out/review/gate-f1284-step5.png",
+   "bytes": 4178829,
+   "sha256": "6df0b440ecea510cde4d7244d3744f4dcd755708aa4b31a9e3aaa1670db20fad"
+  },
+  {
+   "path": "out/review/ink-drop-f56-step2.png",
+   "bytes": 1676829,
+   "sha256": "a199a31570452514632acafb59f182953b2b161f6566f4e0fa8a41338b65627d"
+  },
+  {
+   "path": "out/review/knot-wakes-f1600-step4.png",
+   "bytes": 4665308,
+   "sha256": "b44b4ad787d4f52c8f1ac81daa8c36352a5fa0093885c99cdd9219cc7af0822b"
+  },
+  {
+   "path": "out/review/lantern-above-f600-step4.png",
+   "bytes": 4502309,
+   "sha256": "55c786764754c15dd430e6f13711ed7b4ca57796781e6763ec7f34d94dafc69c"
+  },
+  {
+   "path": "out/review/lantern-below-f1100-step3.png",
+   "bytes": 5174313,
+   "sha256": "67538efd35f96d93ff332ed3c5f651bae9032e33ce3c802428627057f4a855dd"
+  },
+  {
+   "path": "out/review/leaf-breakdown-f930-step5.png",
+   "bytes": 3291374,
+   "sha256": "5daea58d98860b700e1d7674058dcde58b94b73059be269373dfa66431169e22"
+  },
+  {
+   "path": "out/review/leaf-release-f738-step2.png",
+   "bytes": 3932525,
+   "sha256": "840fafdea1c222ea44b3c78f1062739cd56b39f159eb9ff892b710de1f0f3b65"
+  },
+  {
+   "path": "out/review/movement-1-f182.png",
+   "bytes": 1998031,
+   "sha256": "a397a819ac4619e0e68a19031868103b021ea91464bd9193204499625188d78e"
+  },
+  {
+   "path": "out/review/movement-2-f434.png",
+   "bytes": 3500653,
+   "sha256": "35ab8cb6f3137dee5808f7ef943c952262034a8fe1e687e63d82e58a5f7570dc"
+  },
+  {
+   "path": "out/review/movement-3-f632.png",
+   "bytes": 4262273,
+   "sha256": "7b6d35c0b3da6b11162c335b979e584305a9bd1b9b58e2af503c1f3b17d852d7"
+  },
+  {
+   "path": "out/review/movement-4-f994.png",
+   "bytes": 3500917,
+   "sha256": "69bf6fde55d29204d8f723884497f645d959d04104e3eefc08c4c97dbe3b8dd2"
+  },
+  {
+   "path": "out/review/movement-5-f1346.png",
+   "bytes": 3885308,
+   "sha256": "30a1decb048edba65926d05f58b2eca3feadbb06603ad90b02ea49d77696d2c7"
+  },
+  {
+   "path": "out/review/movement-6-f1580.png",
+   "bytes": 4314441,
+   "sha256": "9720881b06d16faf19af96d2b2a639f501c83b4660a1c098272a7a21a6d26ea4"
+  },
+  {
+   "path": "out/review/movement-7-f1930.png",
+   "bytes": 4460438,
+   "sha256": "5e87dab3f8431aaf7f5fa3594cca9bd173eecda1c487be2d56564578de6b341f"
+  },
+  {
+   "path": "out/review/movement-8-f2264.png",
+   "bytes": 1898548,
+   "sha256": "9d17a0419c03c968aba571151ceb767bafbf2250cde894e6bcc6ddb9a70eeb05"
+  },
+  {
+   "path": "out/review/scroll-unrolls-f340-step5.png",
+   "bytes": 3126000,
+   "sha256": "f0ea39692d36e8c97fa702e136762f8c4fe964cac48b60aec9181e9bf193645a"
+  },
+  {
+   "path": "out/review/seed-crack-f140-step2.png",
+   "bytes": 1580495,
+   "sha256": "4db2cc0a4cd08aed5774c79b81d233c3bbb2a619e854b9ca684e73e9e6c0167e"
+  }
+ ],
+ "source": [
+  {
+   "path": "src/engine/compose.cpp",
+   "bytes": 17677,
+   "sha256": "b254aaf98e1ca1e049df10c1495d701a935ffed1ed92b060de3046196bf2005d"
+  },
+  {
+   "path": "src/engine/compose.h",
+   "bytes": 3605,
+   "sha256": "dfe6fc6f7108f5735bb142ae790b719d170f9fb92930b35e1fb4c334e7e9d5b9"
+  },
+  {
+   "path": "src/engine/core.h",
+   "bytes": 10041,
+   "sha256": "d0a6e89290a0cbd3b33bdd7c408ef31922865625829aec57d73cafd7e3ad41ac"
+  },
+  {
+   "path": "src/engine/paint.cpp",
+   "bytes": 23720,
+   "sha256": "b1acc44a32734dcfeebdeaa5dc90879d2c105a86a9c6cd2b80b21e47d7075a12"
+  },
+  {
+   "path": "src/engine/paint.h",
+   "bytes": 6477,
+   "sha256": "b4fe94557e0b30db29f640f57bb4ea7c427a2e6e2ad5c843f59414c946a55608"
+  },
+  {
+   "path": "src/engine/studio.h",
+   "bytes": 1226,
+   "sha256": "df6c76773f6d8b82ddfe9e8497efa6629cca0bb16c7d6918f2e1392070915073"
+  },
+  {
+   "path": "src/main.cpp",
+   "bytes": 8605,
+   "sha256": "456c91c10dade2842d7f7672f6424ee043e59cc4235e56f3089974e31de645e8"
+  },
+  {
+   "path": "src/probe.cjs",
+   "bytes": 246,
+   "sha256": "b79e1555bca293ed663fec94b22f645ec9ba29725dccbd858b46c7cc6e2f4295"
+  },
+  {
+   "path": "src/scenes/air.cpp",
+   "bytes": 15540,
+   "sha256": "ba7be4f454e4d986298ef2d314f373bef83126c5d2a781ab5d862388da7ee91c"
+  },
+  {
+   "path": "src/scenes/coin.cpp",
+   "bytes": 24968,
+   "sha256": "6b65f82d8095e12d156b19308b18429078d2fe7279ee69e57ec473cdf867b809"
+  },
+  {
+   "path": "src/scenes/coin.h",
+   "bytes": 2427,
+   "sha256": "3e591a5bd90090c99f610128d523440a67f18e51dcac728c9fc6007347ab0546"
+  },
+  {
+   "path": "src/scenes/film.cpp",
+   "bytes": 4455,
+   "sha256": "a283d8d1e12a5d3c90b376771f570512a05ba99133ccfd10738d3d50daa30ba1"
+  },
+  {
+   "path": "src/scenes/gate.cpp",
+   "bytes": 36485,
+   "sha256": "f85c034ea63e668e6fd74dc0fabdd23c2a3bc8de9ca7782432c5d7b32ca59f5b"
+  },
+  {
+   "path": "src/scenes/geo.h",
+   "bytes": 2351,
+   "sha256": "d33726785c08a1a5d8a3d9dd97e75d9822db83778c9e7e2d5d3bee31c7aa5eef"
+  },
+  {
+   "path": "src/scenes/hollybank.cpp",
+   "bytes": 49334,
+   "sha256": "d43d5af7567982afc3d36084d499c1e91ecb8a6762fd93062fd14489b1120368"
+  },
+  {
+   "path": "src/scenes/kit_arch.cpp",
+   "bytes": 38975,
+   "sha256": "f313d79531b26951d3dd3a7731cffa690bc7b998388d325f9d464a9b8f3176ad"
+  },
+  {
+   "path": "src/scenes/kit_arch.h",
+   "bytes": 3725,
+   "sha256": "14963317b04c95c5f0c4a0720a5b1064e6c0dcdea2dd21eae2b350821edf5197"
+  },
+  {
+   "path": "src/scenes/kit_nature.cpp",
+   "bytes": 56062,
+   "sha256": "6f203e5ed250140d3f96bff199e05ce7d9f0b8febaad383d17455fc2505f5a43"
+  },
+  {
+   "path": "src/scenes/kit_nature.h",
+   "bytes": 4069,
+   "sha256": "be83068320adf0d0b0e16cf8ccdd69a2cbcabf58222a16490eaa8d88b65496b0"
+  },
+  {
+   "path": "src/scenes/kit_people.cpp",
+   "bytes": 51053,
+   "sha256": "8669682dbf707c17b7e10eda3e5b8bd2a5a52408746b64d75d0d4258f94f2b3b"
+  },
+  {
+   "path": "src/scenes/kit_people.h",
+   "bytes": 5280,
+   "sha256": "9584b5f837b0a4951ab32882df560060dc56370c7f04fa13f7ed6e6cba46e4c4"
+  },
+  {
+   "path": "src/scenes/leaf.cpp",
+   "bytes": 42365,
+   "sha256": "1f3a3b8a487b0d35d166bd8cf8b45706ac26d36f436b33f4353b7e345892e5bc"
+  },
+  {
+   "path": "src/scenes/passages.h",
+   "bytes": 1093,
+   "sha256": "8636611818ea9689c7de2252ed1ca68f87b9086d18af02f720bcdb5574c7fde5"
+  },
+  {
+   "path": "src/scenes/scroll.cpp",
+   "bytes": 26821,
+   "sha256": "5f1ee88daa90463e064c6c9dd52bbeabd4981337fb3d0f205092d57ed5f37d85"
+  },
+  {
+   "path": "src/scenes/sis_kit.h",
+   "bytes": 18666,
+   "sha256": "164472a95ad4b3d2405c805105ef029237a1c98ff0923d0ed4ff0f8ae5fdb195"
+  },
+  {
+   "path": "src/scenes/sisters.cpp",
+   "bytes": 84105,
+   "sha256": "ed9822ad8bee56736533e2f9d3bf64637c42c64b63ed3f94116f334689a39c67"
+  },
+  {
+   "path": "src/scenes/underbell.cpp",
+   "bytes": 45618,
+   "sha256": "a2b08ee45209ca5e99c427576c212dd74f1c8b4d22231c9011abedf3e1b8b975"
+  },
+  {
+   "path": "src/scenes/winter.cpp",
+   "bytes": 24645,
+   "sha256": "b52916171815f2d615f746aca84754c538748e535a3184efdc82793a4d5fb2f8"
+  },
+  {
+   "path": "src/scenes/world.cpp",
+   "bytes": 71903,
+   "sha256": "4f3fbb62ebc102bd95415f62932f4ef341f2ef207b6a0230eadf0c3eaf16bb0e"
+  },
+  {
+   "path": "src/scenes/world.h",
+   "bytes": 938,
+   "sha256": "609614e0feb41b294be3b810e0d3f5b619642c696db194a93e49f75a669e344e"
+  },
+  {
+   "path": "src/studies/study.cpp",
+   "bytes": 2084,
+   "sha256": "bde88cf7980c00c92439586dfb3711f68fc24641edb406395985d11660e38103"
+  },
+  {
+   "path": "tools/animatic.sh",
+   "bytes": 443,
+   "sha256": "ede6f543df51cdd8822d51989a2f3433c028c8f69e61b91d59ab42bf7b55d2f6"
+  },
+  {
+   "path": "tools/audit_parts.sh",
+   "bytes": 934,
+   "sha256": "46efeafd2b3cdcaf6e7f5613168983e98992693a73416111605023ef3a2354a9"
+  },
+  {
+   "path": "tools/bake_missing.sh",
+   "bytes": 327,
+   "sha256": "639dd4da66aa3f2803568e307aec5ed8ec6867cb035390eb7a3bc10e6dd9c177"
+  },
+  {
+   "path": "tools/check.py",
+   "bytes": 1301,
+   "sha256": "6c203bcabe8f7110b85c64f29b0ba6561aa2544842981e5d4e6153fd67517fda"
+  },
+  {
+   "path": "tools/coin_measure.py",
+   "bytes": 994,
+   "sha256": "7c0cb533c0fff19828bc6b565dc1ea79f18e4f9e2a21147d3076efb173e10b0c"
+  },
+  {
+   "path": "tools/deliver.sh",
+   "bytes": 1669,
+   "sha256": "139f6065a03d942df96a95e7e6c8ef66830907750d6c5e94399dcca28c3e3a06"
+  },
+  {
+   "path": "tools/encode_master.sh",
+   "bytes": 1205,
+   "sha256": "92c874ed00686ef89f0b82f8e034eac5c7e3c86bb6086a5ab5f3f0b01fd01027"
+  },
+  {
+   "path": "tools/manifest.py",
+   "bytes": 1995,
+   "sha256": "04bffd2d0add15732cad5c0e310a1828fa1ca3e1fc4da8cdd0908afb0725ab96"
+  },
+  {
+   "path": "tools/motion_audit.py",
+   "bytes": 1322,
+   "sha256": "a9ad4802360c6a268f5d9258c588e77cd8e3e77c0f23808c056e528b104089ef"
+  },
+  {
+   "path": "tools/psnr_parts.sh",
+   "bytes": 1111,
+   "sha256": "c8b52bdec0a922d3fea0eff47d4fc7d45b05cf737e3721a4c1dcaeb76692ae82"
+  },
+  {
+   "path": "tools/render.cjs",
+   "bytes": 2376,
+   "sha256": "32c813a63bfa51aca511cef5c7d3cbfa16c1b989fb6292544e142897866a9fd4"
+  },
+  {
+   "path": "tools/render_film.sh",
+   "bytes": 1197,
+   "sha256": "ee701230848ef005da67f557cb1b269c86929156579108e579e27c7bc8598357"
+  },
+  {
+   "path": "Makefile",
+   "bytes": 425,
+   "sha256": "6d62bf6da6628f07370d7323062dbaaf4c02d9b4a185b8d860aaf619374cd568"
+  },
+  {
+   "path": "package.json",
+   "bytes": 407,
+   "sha256": "b8e4f6c4118de1ffb4c96e68ebddbd5647a67598dcf2ba0d8195614ee86b7b43"
+  },
+  {
+   "path": "package-lock.json",
+   "bytes": 8344,
+   "sha256": "93f75f5ba074b1422e45d27045532ad0b304ac979acb23e240401a6ebcfdd71d"
+  }
+ ]
+}

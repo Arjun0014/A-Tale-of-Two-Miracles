@@ -1,0 +1,18 @@
+// studies for the coin; not part of the film
+#include "../src/night.h"
+#include <chrono>
+#include <omp.h>
+using namespace fude;
+namespace fude { WEAK void coinDebugFace(int, std::vector<uint8_t>&, int&); }
+int main(int ac, char** av) { omp_set_num_threads(2); initFude(); std::string m = av[1];
+  if (m == "face") { std::vector<uint8_t> o; int n; coinDebugFace(atoi(av[3]), o, n); writePNG8(av[2], n, n, o.data()); return 0; }
+  if (m == "join") { Canvas c(1920, 1080); std::vector<float> a, b; stageNight(c, 92.f); c.flush(); c.develop(a, 1); c.clear(); drawNight(c, 92.f); Cam cam = homeCam(); BirdLook L; L.night = 1; drawBird(c, cam, bird(CROW, crowAt4(92.f), cam, L)); drawBird(c, cam, bird(HERON, heronAt4(92.f), cam, L)); c.flush(); c.develop(b, 1); float mx = 0; for (size_t i = 0; i < a.size(); i++) mx = std::max(mx, std::fabs(a[i] - b[i])); printf("largest difference between stageNight(92) and the reference poses: %g\n", mx); return 0; }
+  if (m == "pops") { float t0 = atof(av[2]), t1 = atof(av[3]), dt = atof(av[4]); Canvas c(640, 360); std::vector<float> a, b; float pm = 0, p2 = 0; for (float t = t0; t < t1; t += dt) { c.clear(); stageNight(c, t); c.flush(); a.clear(); c.develop(a, 1); if (b.size() == a.size()) { double s = 0; float mx = 0; for (size_t i = 0; i < a.size(); i += 3) { float d = std::fabs(a[i] - b[i]); s += d; mx = std::max(mx, d); } float mn = float(s / (a.size() / 3)) * 255; if (pm > 0 && mn > 1.6f * std::max(pm, p2) + .02f) printf("jump at %.3f: %.3f after %.3f\n", t, mn, pm); p2 = pm; pm = mn; } b = a; } printf("done\n"); return 0; }
+  int W = ac > 3 ? atoi(av[3]) : 1920; Canvas c(W, W * 9 / 16); auto t0 = std::chrono::steady_clock::now();
+  if (m == "one") { CoinPose p; p.theta = atof(av[4]); p.dia = atof(av[5]); if (ac > 6) p.gold = atof(av[6]); if (ac > 7) p.ink = atof(av[7]); if (ac > 8) p.glint = atof(av[8]); if (ac > 9 && atoi(av[9])) { Fude f; f.ink = SUMIB; f.dens = 1; c.field(0, 0, 1920, 1080, 8, f, [](float, float) { return NIGHT; }); } p.cy = 540; drawCoin(c, p); }
+  if (m == "bench") { CoinPose p; p.dia = 960; p.cy = 540; drawCoin(c, p); c.flush(); for (float th : {0.f, .8f, 1.3f, 1.5707963f}) { p.theta = th; auto a = std::chrono::steady_clock::now(); drawCoin(c, p); c.flush(); fprintf(stderr, "theta %.2f: %.2f s\n", th, std::chrono::duration<float>(std::chrono::steady_clock::now() - a).count()); } }
+  if (m == "turn") { int n = 24; for (int i = 0; i < n; i++) { CoinPose p; p.dia = 280; p.cx = 160 + (i % 6) * 320; p.cy = 135 + (i / 6) * 270; p.dia = 236; p.theta = i * 2 * PI / n; drawCoin(c, p); } }
+  if (m == "grow") { for (int i = 0; i < 16; i++) { CoinPose p; p.dia = 236; p.cx = 130 + (i % 8) * 237; p.cy = 135 + (i / 8) * 270; if (i < 8) { p.gold = 0; p.ink = (i + 1) / 8.f; } else p.gold = (i - 7) / 8.f; drawCoin(c, p); p.cy += 540; p.theta = PI; drawCoin(c, p); } }
+  if (m == "gild") { const float th[3] = {.75f, PI / 2, PI + .6f}; for (int r = 0; r < 3; r++) for (int i = 0; i < 6; i++) { CoinPose p; p.dia = 290; p.cx = 165 + i * 318; p.cy = 180 + r * 360; p.theta = th[r]; p.gold = i / 5.f; drawCoin(c, p); } }
+  if (m == "small") { float x = 60; for (int i = 0; i < 16; i++) { CoinPose p; p.dia = 60; p.cx = x + i * 110; p.cy = 100; p.theta = i * PI / 8; drawCoin(c, p); p.cy = 250; p.dia = 30; drawCoin(c, p); p.cy = 500; p.dia = 100; drawCoin(c, p); } CoinPose p; p.dia = 200; p.cx = 300; p.cy = 800; drawCoin(c, p); p.cx = 600; p.theta = PI; drawCoin(c, p); p.cx = 900; p.theta = PI / 2; drawCoin(c, p); p.cx = 1200; p.theta = 1.2f; p.roll = .3f; drawCoin(c, p); }
+  c.flush(); fprintf(stderr, "%.2f s\n", std::chrono::duration<float>(std::chrono::steady_clock::now() - t0).count()); std::vector<uint8_t> o; c.finish(o); writePNG8(av[2], c.W, c.H, o.data()); }

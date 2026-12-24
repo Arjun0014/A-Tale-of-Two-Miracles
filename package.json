@@ -1,0 +1,17 @@
+{
+ "name": "two-miracles-studio",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "probe": "node tools/render.cjs probe",
+  "build": "make -j4",
+  "bake": "bin/miracles bake all",
+  "render": "tools/render_film.sh",
+  "encode": "tools/encode_master.sh",
+  "verify": "python3 tools/check.py out/miracles.mp4",
+  "deliver": "tools/deliver.sh"
+ },
+ "dependencies": {
+  "@napi-rs/canvas": "0.1.100"
+ }
+}

@@ -1,0 +1,32 @@
+# Painter's guide - The Heron and the Crow
+Read `FABLE.md` (the story) first, then this, then `src/fude.h`, `src/bird.h`, `src/film.h`, and `src/bird.cpp` + `src/swatch.cpp` as worked examples. LOOK at `studies/STYLE_*.png` with the Read tool: that is the quality bar. Everything in the film is ink and paper drawn by our own C++ brush, live, every frame. No images are ever loaded, no baked art, no text, no pseudo-letters, no seals with characters, no audio.
+
+## The standard
+This has to be the most beautiful thing the viewer has seen a program draw. The user asked for: Japanese brush strokes, *each frame precisely drawn, each stroke perfectly done*, told like a fable, with imagination. So:
+- **Every mark is a stroke a master would own.** Decide each one: where the brush lands, presses, runs dry, lifts. Few strokes, each right, beats many. Bristle texture, side-loading (one edge black fading to nothing), flying white, wet pooled edges, bamboo-type hollow strokes are all in `Fude`.
+- **Ma: at least half of nearly every frame is untouched paper** (or untouched black at night). Asymmetric compositions as on folding screens (byobu) and hanging scrolls. Lost edges into mist. Never fill for the sake of filling. Never a grey veil over everything.
+- **Tone:** three clear values - black accents near, middle grey, pale far wash. Far things paler, softer, fewer. One accent colour per beat, small: vermilion `SHU`/`pal::VERM`; blossom is the palest rose; young green only for the sprout; gold only at the very end.
+- **Alive:** wind, falling petals, mist, water, feet that grip, small delays. Slow in, slow out. Strokes are PAINTED ON (u1 0->1) with speed that has gesture: quick attack, slow press, flick out.
+- **No boiling:** seeds fixed per object; everything is a pure function of `t`. No state between frames, no wall clock, no rand().
+- Nothing that looks like vector clip-art, noise blobs, uniform outlines, equal spacing, cloned shapes, straight lines, stick people. Check at 1:1 in 4K (`crop`) AND as a thumbnail.
+- One continuous film, no cuts and no fades: things arrive because a brush paints them, and leave because mist, petals, ink or the camera takes them.
+
+## Engine in five minutes
+- Design space is 1920x1080 "design px" whatever the output size; the final is 3840x2160. `draw2(c, spline({{x,y,halfwidth,load,density},...}), Fude, u1, u0)` draws in design px. `draw3(c, cam, spline3({{V3 p, halfwidth, load, density, side},...}), Fude, u1, u0, fog)` draws a 3D stroke through a perspective camera (`Cam`: x right, y up, z into the picture; 1 unit = f/z px). `side` = unit vector across a flat brush (feather, leaf) so it foreshortens; zero = always faces us. `u1` = how much of the stroke has been painted, `u0` = how much has been lifted away again from its start, `fog` multiplies density (aerial perspective).
+- Modes: `STAIN` transparent ink (multiplies), `BODY` opaque colour, `RESERVE` bare paper taken back over ink (with `white` = shell white, `shade`/`grad` = grey modelling, `line`/`lineSide` = brushed contour). To put something light in front of dark ink use RESERVE. To put a mountain in front of another, first RESERVE its silhouette (soft, fading to nothing at the foot) then ink it.
+- Load `q`: 1 wet, .6 starts to break, .3 mostly flying white, 0 nothing. `dry` adds dryness. `hairs` bristles across, `streak` streak length in half-widths, `grad` side loading (+ fades toward the right-hand side of the travel direction on screen... check by eye, flip the sign), `hollow` dark edges light belly, `rim` wet edge, `rough` tremor, `soft` feathered edge, `bleed` nijimi in px, `slant` diagonal entry, `line` contour px.
+- `c.field(x0,y0,x1,y1, step, Fude, fn(x,y))` evaluates any function as density/coverage in design px on a lattice of `step` design px, bilinear between: use for mist (RESERVE, step 6-8), broad washes, night, marbling (step 1-2). Noise: `gn, fbm, fbm01, ridged, worley` in `core.h`, or the faster tileable `T_CL.at(x,y,lod)` (0..1).
+- Order of calls = order of painting. Sort by depth yourself.
+- Texture follows the stroke, so moving strokes do not shimmer. Do not use screen-space noise on moving things.
+- `bird(HERON|CROW, Pose, cam)` returns marks; `drawBird(c, cam, marks, u1, u0, fog)`. Wing beats always use `beatH(t)` / `beatC(t)` so they never jump; change `amp` (0 = glide), `dih`, `flare`, `fold`, `legs`, `neck`, `headYaw/Pitch`, `pitch/roll/yaw` smoothly over time. `bird` marks can be edited before drawing (move points, thin them, erase them).
+- `sumi::curve({{t,v},...}, t)` is a monotone cubic keyframe track; `smooth(a,b,t)`, `smoother`, `easeOut`, `bump`.
+- `paperClock`, `film.cpp`, `fude.*`, `bird.*`, `film.h`, `main.cpp`, `swatch.cpp`, `Makefile` belong to the lead. If you need a change there, work around it and say so in your report (small bug fixes: report them, do not edit).
+- Cost: keep a 1920 frame under about 1.2 s with 2 threads (4K costs 4x). Cull off-screen things. Build static stroke lists once in a function-local `static`.
+
+## Working
+- cwd `/home/dev/projects/Two_Miracles_Studio/fable`. Export `FUDE_TMP=/tmp/claude-1002/s/133377695856/scratchpad` (paper cache and temp files go there; nothing goes in /tmp directly).
+- Private build: `make -j3 BD=build_NAME BIN=bin/NAME STAGES="src/yourfiles.cpp" 2>&1 | grep -E "error|Error"`; other people's files are not needed (stages are weak symbols).
+- `bin/NAME still 45.5s studies/NAME_x.png [--w 1920] --threads 2` one frame; `bin/NAME strip 44s 47s 16 studies/NAME_y.png --w 480 --cols 4 --threads 2` contact sheet; `bin/NAME crop 45s studies/NAME_z.png --at 900 500 --threads 2` 1:1 of the 4K frame. View PNGs with the Read tool. ALWAYS look; never assume.
+- This machine is shared: never more than 2 threads per command, one command at a time, each under about a minute. Stop only processes you started. Write only inside this folder (your own source files, `studies/NAME_*`, your build dir).
+- Loop: block the whole passage first (camera, timing, silhouettes), look at a strip, then paint properly, then crops, then motion strips of 8-12 neighbouring frames at every fast or delicate moment, then critique your own work as a hostile art director and fix what you find. Do at least three full critique rounds. Do not stop at the first acceptable version.
+- Final report (short): what is in each second, files, exported functions, known weaknesses, requests for the lead.

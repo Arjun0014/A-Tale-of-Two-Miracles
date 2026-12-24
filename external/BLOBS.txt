@@ -1,0 +1,6 @@
+62622fcc99d200f9aa093e0d651d108b50274f20  ./LICENSE
+8d7d661310a529bc5a8ae206bcece61ae78ade7d  ./SKILL.md
+84c3868f5c57867e23d1dc5d5e5efe9c6bb5ab41  ./references/living-stills.md
+8a0ba7d252210e4ef32cd2a384fbf939fdc20b92  ./references/motion-feel.md
+2e04912c6a3de7a6a69116a9820e04f862aa5966  ./scripts/sheet.py
+602dd0632b2e325a20c67f41fbaeb14c2e3c44d2  ./subskills/paper-world/SKILL.md
